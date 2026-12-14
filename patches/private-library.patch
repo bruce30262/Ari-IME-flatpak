@@ -1,0 +1,20 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -234,7 +234,7 @@
+     )
+ else()
+     set_target_properties(libchewing PROPERTIES
+-        OUTPUT_NAME chewing
++        OUTPUT_NAME ari-chewing
+         SOVERSION 3
+         VERSION 3.3.1
+     )
+--- a/chewing.pc.in
++++ b/chewing.pc.in
+@@ -12,5 +12,5 @@
+ Description: Intelligent Chinese phonetic input method library
+ Version: @PACKAGE_VERSION@
+ Requires:
+-Libs: -L${libdir} -lchewing
++Libs: -L${libdir} -lari-chewing
+ Cflags: -I${includedir}/chewing

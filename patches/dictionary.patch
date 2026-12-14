@@ -1,0 +1,45 @@
+--- a/src/layout.cpp
++++ b/src/layout.cpp
+@@ -69,7 +69,7 @@
+         chewing_new2("/usr/share/libchewing", nullptr, quietChewingLogger,
+                      nullptr);
+ #else
+-        chewing_new2(nullptr, nullptr, quietChewingLogger, nullptr);
++        chewing_new2(ARI_DICT_DIR, nullptr, quietChewingLogger, nullptr);
+ #endif
+     if (!ctx) {
+         return slots;
+--- a/src/zhuyin.cpp
++++ b/src/zhuyin.cpp
+@@ -261,7 +261,7 @@
+     constexpr const char *kWasmSystemPath = "/usr/share/libchewing";
+     const char *systemPath = kWasmSystemPath;
+ #else
+-    const char *systemPath = nullptr;
++    const char *systemPath = ARI_DICT_DIR;
+ #endif
+     ctx_ = chewing_new2(systemPath,
+                         path.empty() ? nullptr : path.c_str(),
+@@ -270,7 +270,7 @@
+         // The user-dictionary path was unusable (unwritable directory, corrupt
+         // file). Retry against chewing's built-in read-only dictionary so the
+         // engine still works this session; we only lose per-user learning.
+-        ctx_ = chewing_new2(nullptr, nullptr, quietChewingLogger, nullptr);
++        ctx_ = chewing_new2(systemPath, nullptr, quietChewingLogger, nullptr);
+     }
+     if (!ctx_) {
+         return;
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -54,1 +54,2 @@
+-include(GNUInstallDirs)
++include(GNUInstallDirs)
++add_compile_definitions(ARI_DICT_DIR="${CMAKE_INSTALL_FULL_DATADIR}/fcitx5/ari-ime/libchewing")
+@@ -153,1 +154,2 @@
+-set_target_properties(ari-ime PROPERTIES PREFIX "")
++set_target_properties(ari-ime PROPERTIES PREFIX "")
++set_property(TARGET ari-ime PROPERTY INSTALL_RPATH "$ORIGIN/../ari-ime")
+@@ -215,1 +217,2 @@
+-ari_ime_enable_sanitizers(ari-ime-dict)
++ari_ime_enable_sanitizers(ari-ime-dict)
++set_property(TARGET ari-ime-dict PROPERTY INSTALL_RPATH "$ORIGIN/../lib/ari-ime")

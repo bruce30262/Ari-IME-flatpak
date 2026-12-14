@@ -1,0 +1,130 @@
+name: Ari Flatpak
+on:
+  push:
+    branches: [main, 'feature/**']
+    tags: ['flatpak-v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ari-flatpak-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      KDE_BRANCH: '6.11'
+      JOBS: '2'
+      GITLEAKS: zricethezav/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check release tag and main ancestry
+        if: github.ref_type == 'tag'
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          version=$(python3 flatpak/metadata.py "$RUNNER_TEMP/share")
+          test "$GITHUB_REF_NAME" = "flatpak-v$version"
+
+      - name: Scan Git history
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$PWD:/repo:ro" -w /repo \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/repo \
+            "$GITLEAKS" git --log-opts=HEAD --redact=100 .
+
+      - name: Install build and GTK test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends flatpak dbus-x11 xvfb xauth \
+            fcitx5 fcitx5-frontend-gtk3 gir1.2-gtk-3.0 python3-gi libxtst6 patch zstd
+          rustup toolchain install 1.90.0 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.90.0" >> "$GITHUB_ENV"
+
+      - name: Install Fcitx5 stable and KDE SDK
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user --noninteractive --no-related flathub \
+            org.fcitx.Fcitx5//stable org.fcitx.Fcitx5.Addon.McBopomofo//stable \
+            "org.kde.Sdk//$KDE_BRANCH" org.freedesktop.Sdk.Extension.rust-stable//25.08
+          flatpak list --user --columns=ref,active
+
+      - name: Build from locked sources
+        run: scripts/build-flatpak.sh
+
+      - name: Verify and install the bundle
+        run: |
+          (cd out && sha256sum -c SHA256SUMS)
+          flatpak install --user --noninteractive ./out/*.flatpak
+          python3 tests/check-package.py out/*.flatpak
+          location=$(flatpak info --user --show-location org.fcitx.Fcitx5.Addon.AriIME)
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            -v "$location/files:/payload:ro" "$GITLEAKS" dir --redact=100 /payload
+
+      - name: Test offline input, switching and learning across restarts
+        run: |
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/ari-runtime"
+          mkdir -m700 "$XDG_RUNTIME_DIR"
+          timeout 150 dbus-run-session -- xvfb-run -a tests/flatpak-input.sh
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ari-flatpak-x86_64
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          path: |
+            out/*.flatpak
+            out/*_source.tar.zst
+            out/SHA256SUMS
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/flatpak-v')
+    needs: flatpak
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ari-flatpak-x86_64
+          path: release
+      - name: Publish the tested files
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#flatpak-v}
+          base="fcitx5-ari-ime_$version"
+          binary="${base}_x86_64.flatpak"
+          source="${base}_source.tar.zst"
+          sha256sum "$binary" "$source" | diff - SHA256SUMS
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME"
+          cat > notes.md <<EOF_NOTES
+          適用於 **Linux x86_64 的 Flatpak 版 Fcitx5 stable**，以 KDE SDK 6.11 建置。這是 [Ari IME](https://github.com/kaiyasi/Ari-IME) 的非官方打包版，由第三方獨立維護。
+
+          下載 \`$binary\` 和 \`SHA256SUMS\`，在同一目錄依序執行，確認套件校驗成功後再安裝。
+
+          \`\`\`bash
+          sha256sum --ignore-missing -c SHA256SUMS
+          flatpak install --user ./$binary
+          \`\`\`
+
+          重啟 Flatpak 版 Fcitx5，在設定中加入 **Ari IME**。詳見[安裝、更新與移除]($url/README.md)。
+
+          [授權與來源]($url/docs/DEPENDENCIES.md) · [重建與重新連結]($url/docs/REBUILD.md)
+
+          開發者可下載 \`$source\` 取得本版實際建置的原始碼、相依套件及修補。一般安裝不需要這份檔案。
+          EOF_NOTES
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Ari IME Flatpak $version" --notes-file notes.md "$binary" "$source" SHA256SUMS

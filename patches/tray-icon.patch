@@ -1,0 +1,23 @@
+--- a/src/ari_ime.h
++++ b/src/ari_ime.h
+@@ -21,2 +21,3 @@
+ #include "buffer.h"
++#include "tray_icon.h"
+ #include "layout.h"
+@@ -180,2 +181,5 @@
+ public:
++    std::string subModeIconImpl(const fcitx::InputMethodEntry &, fcitx::InputContext &) override {
++        return trayIcon_.path();
++    }
+     explicit AriImeEngine(fcitx::Instance *instance);
+@@ -200,2 +204,3 @@
+ private:
++    AriTrayIcon trayIcon_;
+     ari_ime::KeyboardLayout applyConfig();
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -149,2 +149,4 @@
+ endif()
++target_compile_definitions(ari-ime PRIVATE
++    ARI_TRAY_SVG="${CMAKE_INSTALL_FULL_DATADIR}/icons/hicolor/scalable/apps/ari-ime.svg")
+ ari_ime_enable_warnings(ari-ime)

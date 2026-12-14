@@ -1,0 +1,9 @@
+Flatpak packaging changes (2026-12-14)
+Ari IME — https://github.com/kaiyasi/Ari-IME
+The addon and dictionary tool use extension-local dictionaries and library paths.
+The tray uses a temporary copy of the original SVG in the shared runtime directory.
+libchewing — https://codeberg.org/chewing/libchewing
+The build fixes a missing Cargo.lock dependency and renames the shared library
+and pkg-config link target to avoid collisions with other Fcitx addons.
+The accompanying patches and dependencies.lock identify the changes and sources.
+The character context model and dictionary input data are unmodified.

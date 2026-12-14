@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>org.fcitx.Fcitx5.Addon.AriIME</id>
+  <extends>org.fcitx.Fcitx5</extends>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Ari IME</name>
+  <summary>Mixed Zhuyin and English input for Fcitx 5</summary>
+  <summary xml:lang="zh-Hant">支援注音與英文混打的 Fcitx 5 輸入法</summary>
+  <url type="homepage">https://github.com/kaiyasi/Ari-IME</url>
+  <url type="vcs-browser">https://github.com/bruce30262/Ari-IME-flatpak</url>
+  <releases>
+    <release version="2.9.0-2" date="2026-12-14"/>
+    <release version="2.9.0-1" date="2026-12-14"/>
+  </releases>
+</component>

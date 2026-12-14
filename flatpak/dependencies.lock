@@ -1,0 +1,47 @@
+{
+  "schema": 2,
+  "ari": {
+    "tag": "v2.9.0",
+    "commit": "38253a31464086b9a8e441a2b92578342c094a0d",
+    "repository": "https://github.com/kaiyasi/Ari-IME",
+    "source_sha256": "9630410a1fc804e0faba2014354356044c07744b1d5ec846c3073c54c088600f",
+    "bytes": 5989136,
+    "sha256": "c17181f12f501e6858885e23f3a145ae09b7c29c50b477ee776c2b6bf45f983c",
+    "files": {
+      "LICENSE": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "licenses/legacy/GPL-3.0.txt": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "LICENSING.md": "9c19248f12b4230b2766b1399bbd20c286c9c5d1ef559f747102ac011cc65b91",
+      "CMakeLists.txt": "ef270f88ffef18967ce9c4378672a8d141c38241836c99fb4ec3e48ab358ba84",
+      "data/context-model.bin": "01b3f875e89910a3bb84a80cdf6baaa684c117faa1aacab873fd768ad950c8b7",
+      "data/context-model.md": "89b0e8ee5b93370fe73e7c9d245cc83fee0f1d499b6df02a0e29373348eb6d65",
+      "data/ari-ime.svg": "9758bbcd337ea1095523eac66a9a231032c0b166613b729b3e389a77ab32fb1e"
+    }
+  },
+  "archives": {
+    "libchewing": {
+      "version": "0.13.1",
+      "url": "https://codeberg.org/chewing/libchewing/releases/download/v0.13.1/libchewing-0.13.1.tar.zst",
+      "bytes": 9696602,
+      "sha256": "c897a5d0aadfdeb07784e1411ceac0efef2c97bea8143fb3b1dcde8274e14fc0"
+    },
+    "corrosion": {
+      "version": "b1fab721655c5c4b1b08a083d3cd29f163af75d0",
+      "url": "https://codeload.github.com/corrosion-rs/corrosion/tar.gz/b1fab721655c5c4b1b08a083d3cd29f163af75d0",
+      "bytes": 91708,
+      "sha256": "26af3fca8fd8bbd2d40d2155148b406109ece71871d6921f70fd1cbea908b57e"
+    }
+  },
+  "cargo": {
+    "original_sha256": "96522bef4e4ed7c9a55a4ccc6a0df13d5e36a9f770f29683fae1aacb17febd24",
+    "patched_sha256": "4fc1a29303446a7185f70fd59b70c559ee998ab35442041ef16be21c284c6c46",
+    "patch_sha256": "b0554ef98846dd1f43be9e763debccf560e9aab1374649dcfc5e7f7467b7f7b5"
+  },
+  "chewing_data": {
+    "data/dict/chewing/alt.csv": "66df78f53ff18ab97bc39b3f3108a1f6d8d5be3237d9e72ff9f6f7186b4d6b2e",
+    "data/dict/chewing/mini.csv": "08c77f1333f0b001759626ee2f7dd4527686235ea796749a82723a19f33c310d",
+    "data/dict/chewing/tsi.csv": "c889a1ac3ae1901b3f8f62748bc41b958f010bf995f7f88dbaf9e3494f341428",
+    "data/dict/chewing/word.csv": "da55b8e599c1389bc486453554f3410cf9c621d0ffff0ce38855698d26b3892a",
+    "data/misc/swkb.dat": "ca57c280dcae602005894515c7e733051ad963184a779116ea37d5ef890277ce",
+    "data/misc/symbols.dat": "eda621cced1aaf94563a2ec974f61a70e95e31c1577205290cb587bbd1e72b5e"
+  }
+}
