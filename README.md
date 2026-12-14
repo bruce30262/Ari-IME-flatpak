@@ -46,4 +46,10 @@ flatpak uninstall --user org.fcitx.Fcitx5.Addon.AriIME
 
 目前使用 KDE SDK 6.11 建置，在 Fcitx5 5.1.25、KDE Platform 6.11 和 X11 測試。若設定中找不到 Ari，先確認 `flatpak ps` 的執行中程式，再用 `flatpak info --show-runtime org.fcitx.Fcitx5` 檢查執行環境。
 
-[打包來源與授權](docs/DEPENDENCIES.md) · [從原始碼重建](docs/REBUILD.md)
+[建置與相依套件](docs/DEPENDENCIES.md) · [從原始碼重建](docs/REBUILD.md)
+
+## 授權
+
+本專案自行撰寫的打包腳本、建置工具、GitHub Actions 工作流程與測試程式採用 [GPL-3.0-only](LICENSE)（僅限第 3 版）。
+
+Ari IME、libchewing、詞庫、上下文模型及其他第三方元件各自沿用原有授權。詳見[來源與授權](docs/DEPENDENCIES.md#來源與授權)。

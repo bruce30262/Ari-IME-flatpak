@@ -48,4 +48,4 @@ KDE_BRANCH=6.11 scripts/build-flatpak.sh
 
 ## 修補檔的授權
 
-Ari IME 的原始碼片段與衍生修補沿用 [GPL-3.0-only](../licenses/GPL-3.0.txt)，libchewing 的原始碼片段與衍生修補沿用 [LGPL-2.1-or-later](../licenses/libchewing-COPYING)。上游作者及修改內容見[修改紀錄](../flatpak/CHANGES)與發布來源包中的原始檔。上述授權各自適用於對應元件。
+Ari IME 的原始碼片段與衍生修補沿用 [GPL-3.0-only](../LICENSE)，libchewing 的原始碼片段與衍生修補沿用 [LGPL-2.1-or-later](../licenses/libchewing-COPYING)。上游作者及修改內容見[修改紀錄](../flatpak/CHANGES)與發布來源包中的原始檔。上述授權各自適用於對應元件。
